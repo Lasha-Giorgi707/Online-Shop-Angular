@@ -1,0 +1,135 @@
+<section>
+  <h1>Welcome to Boomer Tech Store</h1>
+  <footer>
+    <p>Discover the latest and greatest in technology with us. From cutting-edge smartphones to powerful laptops, we have everything you need to stay connected and productive. Explore our wide selection of tech products and find the perfect fit for your lifestyle. Happy shopping! </p>
+  </footer>
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVMGFNr8jyaOBv97rqZqkuGTPfomiSTlHQ3Q&s" alt="">
+  <img src="https://www.jetkrate.com/wp-content/uploads/2024/01/Check-Out-These-Top-15-Best-Online-Shopping-Sites-for-Electronics-in-UK.webp" alt="">
+  <img src="https://swapithub.com/wp-content/uploads/2023/05/LATEST-TECHNOLOGY-SHAPE-THE-FUTURE-OF-ONLINE-SHOPPING.jpg" alt="">
+  <img src="https://png.pngtree.com/png-clipart/20190925/original/pngtree-computer-online-shopping-png-image_4986603.jpg" alt="">
+</section>
+  <hr>
+<main>
+<div class="sidebar">
+  <h3>Filters</h3>
+  <div>
+    <h4>Brands</h4>
+    <ul>
+      @for (brand of allBrands(); track $index) {
+        <li (click)="changeByBrand(brand)">{{brand}}</li>
+      }
+    </ul>
+  </div>
+
+  <div>
+    <h4>Search</h4>
+    <input [(ngModel)]="keyword" type="text" placeholder="Search by title..."  />
+  </div>
+
+  <div>
+    <h4>Price Range</h4>
+    <input [(ngModel)]="minPrice" type="text" placeholder="Price min"  />
+    <input [(ngModel)]="maxPrice" type="text" placeholder="Price max" />
+  </div>
+
+  <div>
+    <h4>Rating</h4>
+    <input [(ngModel)]="rating" type="number" placeholder="Rating"/>
+  </div>
+
+  <div>
+    <h4>Sort By</h4>
+    <select [(ngModel)]="sortType" name="" id="">
+      <option value="" >Choose Sort Type</option>
+      <option value="rating" >rating</option>
+      <option value="price" >price</option>
+      <option value="issue_date" >issue date</option>
+      <option value="title" >title</option>
+    </select>
+  </div>
+
+  <div>
+    <h4>Direction</h4>
+    <select [(ngModel)]="direction">
+      <option value="" >Choose Direction</option>
+      <option value="asc" >Ascending</option>
+      <option value="desc" >Descending</option>
+    </select>
+  </div>
+
+  <div>
+    <h4>Category</h4>
+    <select [(ngModel)]="category">
+      <option value="" >Choose Category</option>
+      <option value="2" >phones</option>
+      <option value="1" >laptops</option>
+    </select>
+  </div>
+
+  <button (click)="filterALL()">Apply Filters</button>
+
+</div>
+
+<section>
+  @for (item of allProducts(); track $index) {
+    <div class="card">
+      <img [src]="item.thumbnail" alt="{{item.title}}">
+      <h3> {{item.title}} </h3>
+      <h3>Price: ${{item.price.current}}</h3>
+      <a class="details-link" [routerLink]="['/products', item._id]">View Details</a>
+     
+    </div>
+  }
+</section>
+
+<!-- Quantity Input Modal -->
+@if (showQuantityModal) {
+  <div class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h2>🛒 შეიყვანე რაოდენობა</h2>
+        <button class="close-btn" (click)="closeQuantityModal()">✕</button>
+      </div>
+      <div class="modal-content">
+        <input 
+          [(ngModel)]="userQuantity" 
+          type="number" 
+          placeholder="რაოდენობა"
+          class="quantity-input"
+          (keyup.enter)="submitQuantity()"
+        />
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" (click)="closeQuantityModal()">გაუქმება</button>
+        <button class="btn-submit" (click)="submitQuantity()">დამატება</button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- Message Modal -->
+@if (showMessageModal) {
+  <div class="modal-overlay">
+    <div class="modal-container" [ngClass]="'modal-' + messageModalType">
+      <div class="modal-header">
+        <h2>
+          @if (messageModalType === 'success') {
+            ✓ წარმატება
+          } @else if (messageModalType === 'error') {
+            ✗ შეცდომა
+          } @else {
+            ℹ️ შენიშვნა
+          }
+        </h2>
+        <button class="close-btn" (click)="closeMessageModal()">✕</button>
+      </div>
+      <div class="modal-content">
+        <p>{{ messageModalText }}</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-submit" (click)="closeMessageModal()">დახურვა</button>
+      </div>
+    </div>
+  </div>
+}
+</main>

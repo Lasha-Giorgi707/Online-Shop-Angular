@@ -1,0 +1,99 @@
+@if (product()) {
+  <section class="details-page">
+    <div class="details-media">
+      <img [src]="product().thumbnail" [alt]="product().title" class="main-image" />
+
+      <div class="image-strip">
+        @for (image of product().images; track $index) {
+          <img [src]="image" [alt]="product().title" />
+        }
+      </div>
+    </div>
+
+    <div class="details-content">
+      <p class="eyebrow">{{ product().brand }} / {{ product().category.name }}</p>
+      <h1>{{ product().title }}</h1>
+      <p class="description">{{ product().description }}</p>
+
+      <div class="price-row">
+        <span class="price">${{ product().price.current }}</span>
+        <span class="old-price">${{ product().price.beforeDiscount }}</span>
+      </div>
+
+      <button class="add-cart-btn" (click)="AddToCart(product()._id)">Add To Cart</button>
+
+      <div class="info-grid">
+        <div>
+          <span>Rating</span>
+          <strong>{{ product().rating }}</strong>
+        </div>
+        <div>
+          <span>Stock</span>
+          <strong>{{ product().stock }}</strong>
+        </div>
+        <div>
+          <span>Warranty</span>
+          <strong>{{ product().warranty }} months</strong>
+        </div>
+        <div>
+          <span>Category</span>
+          <strong>{{ product().category.name }}</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  @if (showQuantityModal) {
+    <div class="modal-overlay">
+      <div class="modal-container">
+        <div class="modal-header">
+          <h2>შეიყვანე რაოდენობა</h2>
+          <button class="close-btn" (click)="closeQuantityModal()">✕</button>
+        </div>
+        <div class="modal-content">
+          <input
+            [(ngModel)]="userQuantity"
+            type="number"
+            placeholder="რაოდენობა"
+            class="quantity-input"
+            (keyup.enter)="submitQuantity()"
+          />
+        </div>
+        <div class="modal-footer">
+          <button class="btn-cancel" (click)="closeQuantityModal()">გაუქმება</button>
+          <button class="btn-submit" (click)="submitQuantity()">დამატება</button>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (showMessageModal) {
+    <div class="modal-overlay">
+      <div class="modal-container" [ngClass]="'modal-' + messageModalType">
+        <div class="modal-header">
+          <h2>
+            @if (messageModalType === 'success') {
+              ✓ წარმატება
+            } @else if (messageModalType === 'error') {
+              ✗ შეცდომა
+            } @else {
+              შენიშვნა
+            }
+          </h2>
+          <button class="close-btn" (click)="closeMessageModal()">✕</button>
+        </div>
+        <div class="modal-content">
+          <p>{{ messageModalText }}</p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-submit" (click)="closeMessageModal()">დახურვა</button>
+        </div>
+      </div>
+    </div>
+  }
+} @else {
+  <section class="details-empty">
+    <h1>Product Details</h1>
+    <p>Loading product information...</p>
+  </section>
+}

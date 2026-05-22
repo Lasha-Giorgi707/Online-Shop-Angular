@@ -1,0 +1,174 @@
+<div class="forms-wrapper">
+  <div class="form-container">
+    <!-- Registration Form -->
+    <form [formGroup]="formInfo" class="registration-form" (ngSubmit)="register()">
+      <div class="form-header">
+        <h1>Registration</h1>
+        <p id="errorman" class="form-subtitle">Fill in your details to create an account</p>
+      </div>
+
+      <div class="form-content">
+        <!-- Left Column -->
+        <div class="form-column">
+          <div class="form-group">
+            <label for="firstName">First Name</label>
+            <input
+              type="text"
+              id="firstName"
+              placeholder="Enter your first name"
+              formControlName="firstName"
+              class="form-input"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="lastName">Last Name</label>
+            <input
+              type="text"
+              id="lastName"
+              placeholder="Enter your last name"
+              formControlName="lastName"
+              class="form-input"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="age">Age</label>
+            <input
+              type="number"
+              id="age"
+              placeholder="Enter your age"
+              formControlName="age"
+              class="form-input"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              placeholder="Enter your email"
+              formControlName="email"
+              class="form-input"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              placeholder="Enter your password"
+              formControlName="password"
+              class="form-input"
+            />
+          </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="form-column">
+          <div class="form-group">
+            <label for="address">Address</label>
+            <input
+              type="text"
+              id="address"
+              placeholder="Enter your address"
+              formControlName="address"
+              class="form-input"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input value="+995"
+              type="tel"
+              id="phone"
+              placeholder="Enter your phone number"
+              formControlName="phone"
+              class="form-input"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="zipcode">Zip Code</label>
+            <input
+              type="text"
+              id="zipcode"
+              placeholder="Enter your zip code"
+              formControlName="zipcode"
+              class="form-input"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="avatar">Avatar URL</label>
+            <input
+              type="url"
+              id="avatar"
+              placeholder="Enter avatar URL"
+              formControlName="avatar"
+              class="form-input"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="gender">Gender</label>
+            <select id="gender" formControlName="gender" class="form-input form-select">
+              <option value="">Choose gender</option>
+              <option value="MALE">Male</option>
+              <option value="FEMALE">Female</option>
+              <option value="OTHER">Other</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-footer">
+        <button type="submit" class="submit-btn" [disabled]="formInfo.invalid">
+          <span class="btn-icon">✓</span>
+          SIGN UP
+        </button>
+      </div>
+    </form>
+
+    <!-- Login Form -->
+    <form class="login-form" [formGroup]="loginForm" (ngSubmit)="login()">
+      <div class="form-header">
+        <h1>Sign In</h1>
+        <p #loginSMS class="form-subtitle">Welcome back! Please login to your account</p>
+      </div>
+
+      <div class="form-content login-content">
+        <div class="form-group">
+          <label for="loginEmail">Email Address</label>
+          <input
+            type="email"
+            id="loginEmail"
+            placeholder="Enter your email"
+            formControlName="email"
+            class="form-input"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input
+            type="password"
+            id="loginPassword"
+            placeholder="Enter your password"
+            formControlName="password"
+            class="form-input"
+          />
+        </div>
+      </div>
+
+      <div class="form-footer">
+        <button type="submit" class="submit-btn submit-btn-secondary" [disabled]="loginForm.invalid">
+          <span class="btn-icon">→</span>
+          SIGN IN
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

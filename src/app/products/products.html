@@ -1,0 +1,80 @@
+<div class="products-wrapper">
+  <div class="products-header">
+    <h1 class="products-title">🛒 Shopping Cart</h1>
+    <p class="products-subtitle">Review and manage your items</p>
+  </div>
+
+  <div class="products-container">
+    @if (cart().length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">🛍️</div>
+        <h2>Your cart is empty</h2>
+        <p>Add items to get started!</p>
+      </div>
+    } @else {
+      <div class="products-grid">
+        @for (item of cart(); track item._id) {
+          <div class="product-card">
+            <div class="product-image-container">
+              <img [src]="item.thumbnail" [alt]="item.title" class="product-image" />
+              <div class="product-badge">In Cart</div>
+            </div>
+
+            <div class="product-content">
+              <h3 class="product-title">{{ item.title }}</h3>
+              
+              <div class="product-details">
+                <div class="detail-row">
+                  <span class="detail-label">Price:</span>
+                  <span class="detail-value price">${{ item.price.current }}</span>
+                </div>
+                <div class="detail-row">
+                  <span class="detail-label">Quantity:</span>
+                  <input
+                    class="quantity-input"
+                    type="number"
+                    min="1"
+                    [(ngModel)]="item.newQuantity"
+                  />
+                </div>
+                <div class="detail-row">
+                  <span class="detail-label">Subtotal:</span>
+                  <span class="detail-value subtotal">${{ (item.price.current * item.quantity).toFixed(2) }}</span>
+                </div>
+              </div>
+
+              <div class="product-rating">
+                <span class="stars">⭐ {{ item.rating }}</span>
+              </div>
+            </div>
+
+            <div class="product-footer">
+              <button (click)="removeFromCart(item._id)" class="btn-remove">Remove</button>
+              <button (click)="updateQuantity(item)" class="btn-update">Update</button>
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="cart-summary">
+        <div class="summary-header">Order Summary</div>
+        <div class="summary-content">
+          <div class="summary-row">
+            <span>Total Items:</span>
+            <span class="summary-value">{{ cart().reduce((sum, item) => sum + item.quantity, 0) }}</span>
+          </div>
+          <div class="summary-row">
+            <span>Subtotal:</span>
+            <span class="summary-value">${{ cart().reduce((sum, item) => sum + (item.price.current * item.quantity), 0).toFixed(2) }}</span>
+          </div>
+          <div class="summary-divider"></div>
+          <div class="summary-row total">
+            <span>Total:</span>
+            <span class="summary-value">${{ cart().reduce((sum, item) => sum + (item.price.current * item.quantity), 0).toFixed(2) }}</span>
+          </div>
+        </div>
+        <button (click)="checkout()" id="checkout" class="btn-checkout">Proceed to Checkout</button>
+      </div>
+    }
+  </div>
+</div>

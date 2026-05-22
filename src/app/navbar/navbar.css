@@ -1,0 +1,250 @@
+.navbar {
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid var(--orange-line);
+  box-shadow: 0 10px 30px rgba(194, 65, 12, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(12px);
+}
+
+.navbar-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px;
+  position: relative;
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  color: var(--orange-dark);
+  font-size: 24px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+.navbar-logo:hover {
+  transform: translateY(-1px);
+}
+
+.logo-text {
+  color: var(--orange-dark);
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  background: var(--orange-soft);
+  border: 1px solid var(--orange-line);
+  cursor: pointer;
+  padding: 8px;
+  gap: 6px;
+  z-index: 1001;
+}
+
+.hamburger-line {
+  width: 28px;
+  height: 3px;
+  background-color: var(--orange);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.hamburger.active .hamburger-line:nth-child(1) {
+  transform: rotate(45deg) translate(10px, 10px);
+}
+
+.hamburger.active .hamburger-line:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active .hamburger-line:nth-child(3) {
+  transform: rotate(-45deg) translate(9px, -9px);
+}
+
+.navbar-menu {
+  display: flex;
+  list-style: none;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+  gap: 10px;
+}
+
+.navbar-item {
+  height: 70px;
+  display: flex;
+  align-items: center;
+}
+
+.navbar-link {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 10px 15px;
+  border-radius: 999px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  font-size: 16px;
+  position: relative;
+}
+
+.navbar-link:hover {
+  color: var(--orange-dark);
+  background-color: var(--orange-soft);
+}
+
+.navbar-link.active {
+  color: #ffffff;
+  background-color: var(--orange);
+  box-shadow: 0 8px 18px rgba(249, 115, 22, 0.25);
+}
+
+.icon {
+  font-size: 20px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Tablet Responsive Design - 768px */
+@media (max-width: 1024px) {
+  .navbar-container {
+    padding: 0 15px;
+  }
+
+  .navbar-menu {
+    gap: 20px;
+  }
+
+  .navbar-link {
+    padding: 8px 12px;
+    font-size: 15px;
+  }
+}
+
+/* Mobile Responsive Design - 768px and below */
+@media (max-width: 768px) {
+  .navbar-container {
+    height: 60px;
+    padding: 0 15px;
+  }
+
+  .navbar-logo {
+    font-size: 20px;
+  }
+
+  /* Show Hamburger Menu */
+  .hamburger {
+    display: flex;
+  }
+
+  /* Mobile Menu Styling */
+  .navbar-menu {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: #ffffff;
+    gap: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    box-shadow: 0 20px 30px rgba(194, 65, 12, 0.1);
+    border-bottom: 1px solid var(--orange-line);
+  }
+
+  .navbar-menu.active {
+    max-height: 300px;
+    padding: 10px 0;
+  }
+
+  .navbar-item {
+    height: auto;
+    width: 100%;
+  }
+
+  .navbar-link {
+    width: 100%;
+    padding: 12px 20px;
+    border-radius: 0;
+    justify-content: flex-start;
+    font-size: 15px;
+    border-bottom: 1px solid var(--orange-line);
+  }
+
+  .navbar-link:hover {
+    background-color: var(--orange-soft);
+  }
+
+  .navbar-link.active {
+    background-color: var(--orange);
+    border-bottom: 1px solid var(--orange);
+    border-radius: 0;
+  }
+
+  .icon {
+    font-size: 18px;
+  }
+}
+
+/* Small Mobile Responsive Design - 480px and below */
+@media (max-width: 480px) {
+  .navbar-container {
+    height: 56px;
+    padding: 0 12px;
+  }
+
+  .navbar-logo {
+    font-size: 18px;
+  }
+
+  .hamburger-line {
+    width: 24px;
+    height: 2.5px;
+  }
+
+  .navbar-menu {
+    top: 56px;
+  }
+
+  .navbar-menu.active {
+    max-height: 280px;
+  }
+
+  .navbar-link {
+    padding: 10px 15px;
+    font-size: 14px;
+  }
+
+  .icon {
+    font-size: 16px;
+  }
+}
+
+/* Extra Small Mobile - 360px and below */
+@media (max-width: 360px) {
+  .navbar-logo {
+    font-size: 16px;
+  }
+
+  .navbar-link {
+    padding: 10px 12px;
+    font-size: 13px;
+    gap: 6px;
+  }
+
+  .icon {
+    font-size: 14px;
+  }
+}

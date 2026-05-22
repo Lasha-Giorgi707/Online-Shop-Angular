@@ -1,0 +1,137 @@
+<div class="profile-wrapper">
+  <div class="profile-container">
+    <!-- Profile Header -->
+    <div class="profile-header">
+      <div class="profile-cover"></div>
+
+      <!-- Profile Avatar and Basic Info -->
+      <div class="profile-main">
+        <div class="avatar-container">
+          <img [src]="userData().avatar" alt="User Avatar" class="profile-avatar" />
+          <div class="avatar-badge">✓</div>
+        </div>
+
+        <div class="profile-info">
+          <h1 class="profile-name">{{ userData().firstName }} {{ userData().lastName }}</h1>
+          <p class="profile-title">Member</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile Content -->
+    <div class="profile-content">
+      <!-- Contact Information Section -->
+      <div class="info-card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <span class="card-icon">📧</span>
+            Contact Information
+          </h2>
+        </div>
+
+        <div class="card-body">
+          <div class="info-row">
+            <div class="info-label">Email Address</div>
+            <div class="info-value">{{ userData().email }}</div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-label">Phone Number</div>
+            <div class="info-value">{{ userData().phone }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Personal Information Section -->
+      <div class="info-card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <span class="card-icon">👤</span>
+            Personal Information
+          </h2>
+        </div>
+
+        <div class="card-body">
+          <div class="info-row">
+            <div class="info-label">Age</div>
+            <div class="info-value">{{ userData().age }} years old</div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-label">Gender</div>
+            <div class="info-value">{{ userData().gender }}</div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-label">Zip Code</div>
+            <div class="info-value">{{ userData().zipcode }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Address Information Section -->
+      <div class="info-card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <span class="card-icon">📍</span>
+            Address
+          </h2>
+        </div>
+
+        <div class="card-body">
+          <div class="info-row full-width">
+            <div class="info-label">Address</div>
+            <div class="info-value">{{ userData().address }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="profile-actions">
+      <button (click)="userFormShow = true" class="action-btn action-btn-primary">
+        <span class="btn-icon">✏️</span>
+        Edit Profile
+      </button>
+      <button (click)="passFormShow = true"  class="action-btn action-btn-secondary">
+        <span class="btn-icon">🔐</span>
+        Change Password
+      </button>
+      <button (click)="logOut()" class="action-btn action-btn-primary">
+        <span class="btn-icon">✏️</span>
+        LOG OUT
+      </button>
+    </div>
+  </div>
+</div>
+
+
+@if (passFormShow) {
+<div class="formArea">
+  <form [formGroup]="passwordForm" (ngSubmit)="changePassword()">
+    <span (click)="passFormShow = false">X</span>
+    <input formControlName="oldPassword" type="text" placeholder="OLD PASSWORD" />
+    <input formControlName="newPassword" type="text" placeholder="NEW PASSWORD" />
+    <button>SUBMIT</button>
+  </form>
+</div>
+
+}
+
+@if (userFormShow) {
+<div class="formArea">
+  <form [formGroup]="updateUserForm" (ngSubmit)="updateUser()">
+    <span (click)="userFormShow = false">X</span>
+    <input formControlName="firstName" type="text" placeholder="firstName" />
+    <input formControlName="lastName" type="text" placeholder="lastName" />
+    <input formControlName="age" type="text" placeholder="age" />
+    <input formControlName="address" type="text" placeholder="address" />
+    <input formControlName="phone" type="text" placeholder="phone" />
+    <input formControlName="zipcode" type="text" placeholder="zipcode" />
+    <input formControlName="avatar" type="text" placeholder="avatar" />
+    <input formControlName="gender" type="text" placeholder="gender" />
+    <button>SUBMIT</button>
+  </form>
+</div>
+
+}

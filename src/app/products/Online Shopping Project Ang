@@ -1,0 +1,57 @@
+import { Component, signal } from '@angular/core';
+import { Xelsawyo } from '../xelsawyo';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  selector: 'app-products',
+  imports: [CommonModule],
+  templateUrl: './products.html',
+  styleUrl: './products.css',
+})
+export class Products {
+  constructor(public service: Xelsawyo) {
+    this.showKalata();
+
+  }
+
+  cart = signal<any[]>([]);
+
+  showKalata() {
+    let kalata: any[] = [];
+    this.service.getAllCart().subscribe({
+      next: (cartdata: any) => {
+        cartdata.products.forEach((cartItem: any) => {
+          this.service.getFullProductList().subscribe((homeData: any) => {
+            homeData.products.forEach((homeItem: any) => {
+              
+              if (cartItem.productId == homeItem._id) {
+                homeItem.quantity = cartItem.quantity
+                kalata.push(homeItem);
+
+                setTimeout(() => {
+                  this.cart.set(kalata);
+                }, 1000);
+              }
+            });
+          });
+        });
+      },
+      error: (cudi: any) => {
+        alert(cudi.error.error);
+      },
+    });
+  }
+
+  removeFromCart(id: number) {
+    this.service.DeleteProduct(id).subscribe(() => this.showKalata());
+  }
+
+  checkout() {
+    document.getElementById('checkout')!.textContent = 'Thank you for your purchase!';
+    document.getElementById('checkout')!.style.color = 'green';
+    setTimeout(() => {
+          this.cart.set([]);
+    }, 2000);
+  }
+
+}
